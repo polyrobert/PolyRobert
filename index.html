@@ -1,74 +1,240 @@
-const CACHE_NAME = "polyrobert-shell-v10";
-const FALLBACK_HTML = `<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PolyRobert — جاري الاتصال</title>
-<style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Cairo",Tahoma,sans-serif;}
-  body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(155deg,#1e1e3f 0%,#3a2e91 60%,#4f46a8 100%);color:#fff;padding:20px;text-align:center;}
-  .box{width:100%;max-width:350px;background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.22);border-radius:26px;padding:28px 22px;box-shadow:0 22px 52px rgba(0,0,0,0.34);}
-  .icon{width:66px;height:66px;border-radius:20px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:30px;}
-  h2{margin:0 0 8px;font-size:18px;font-weight:900;}
-  p{margin:0 0 18px;font-size:13.5px;line-height:1.75;color:rgba(255,255,255,0.9);}
-  button{width:100%;padding:13px;border:none;border-radius:14px;background:#10b981;color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(16,185,129,0.3);}
-  button:active{transform:scale(0.98);}
-</style>
-</head>
-<body>
-  <div class="box">
-    <div class="icon">🔄</div>
-    <h2>جاري استعادة الاتصال بـ PolyRobert</h2>
-    <p>يبدو أن الاتصال بالإنترنت أو الخادم ضعيف مؤقتاً. لا تقلق، رصيدك وبياناتك بأمان تام وسيتم إعادة الاتصال تلقائياً خلال ثوانٍ.</p>
-    <button onclick="location.reload()">إعادة المحاولة الآن</button>
-  </div>
-  <script>setTimeout(function(){ location.reload(); }, 4500);</script>
-</body>
-</html>`;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#181830" />
+  <title>تحميل تطبيق PolyRobert الرسمي | أندرويد</title>
+  <meta name="description" content="حمّل النسخة الرسمية الموقّعة من تطبيق PolyRobert للأندرويد بسرعة وأمان." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #141428;
+      --brand: #272748;
+      --accent: #00d2ff;
+      --accent-2: #3a7bd5;
+      --success: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(["./", "./index.html"])).catch(() => {})
-  );
-  self.skipWaiting();
-});
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #2d2d5a 0%, var(--bg-dark) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 40px;
+      line-height: 1.6;
+    }
 
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
 
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+    .hero-card {
+      background: linear-gradient(160deg, rgba(39, 39, 72, 0.92), rgba(24, 24, 48, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 22px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
 
-  const path = url.pathname.toLowerCase();
-  if (
-    path.endsWith(".apk") ||
-    path === "/download" ||
-    path === "/download.html" ||
-    path.startsWith("/download/")
-  ) {
-    return;
-  }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.22), transparent 70%);
+      pointer-events: none;
+    }
 
-  const isAppShell = url.pathname === "/" || url.pathname === "/index.html";
-  if (!isAppShell) return;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
 
-  event.respondWith(
-    (async () => {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 5000);
-      try {
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #2f2f5c, #1c1c38);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .svg-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #272748, #191934);
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 22px;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .meta-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      box-shadow: 0 12px 28px rgba(0, 210, 255, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-download:active {
+      transform: scale(0.98);
+    }
+
+    .btn-download::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.2s infinite;
+    }
+
+    @keyframes shine {
+      0%, 70% { left: -75%; }
+      100% { left: 130%; }
+    }
+
+    .btn-secondary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: #6ee7b7;
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    .section-card {
+      margin-top: 18px;
+      background: rgba(31, 31, 61, 0.72);
+      border: 1px solid var(--border);
+      border-radius:
